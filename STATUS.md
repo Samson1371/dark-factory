@@ -2,7 +2,7 @@
 
 Owner: Planner. Updated after every verdict.
 
-Current stage: 2 (stage 1 passed at 3278d68; BUILD stage 2 sent 17:50 UTC)
+Current stage: 2 (READY FOR CHECK at d82586d, 17:51 UTC; awaiting Reviewer and Verifier)
 
 ## Acceptance criteria
 
@@ -21,19 +21,21 @@ Current stage: 2 (stage 1 passed at 3278d68; BUILD stage 2 sent 17:50 UTC)
 | Stage | State    | Pass commit | Tag          |
 |-------|----------|-------------|--------------|
 | 1     | pass     | 3278d68     | stage-1-pass |
-| 2     | building |             |              |
+| 2     | checking |             |              |
 
 ## Verification attempts
 
 | Stage | Attempt | Commit  | Verifier | Reviewer |
 |-------|---------|---------|----------|----------|
 | 1     | 1       | 3278d68 | VERIFY PASS (verify/VERIFY-1-1.md) | REVIEW OK (review/REVIEW-1-1.md) |
+| 2     | 1       | d82586d | pending | pending |
 
 ## Open requests
 
 | Who | What | Commit | Sent (UTC) | Chased |
 |-----|------|--------|------------|--------|
-| Builder | BUILD stage 2 -> READY FOR CHECK | 3278d68 | 2026-12-11 17:50 | no |
+| Reviewer | REVIEW stage 2 attempt 1 | d82586d | 2026-12-11 17:51 | no |
+| Verifier | VERIFY stage 2 attempt 1 | d82586d | 2026-12-11 17:51 | no |
 
 ## Non-blocking review notes
 
