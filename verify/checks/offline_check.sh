@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# offline_check.sh — build a commit from a clean clone and test it with no network.
+# offline_check.sh - build a commit from a clean clone and test it with no network.
 #
 # Usage:  bash verify/checks/offline_check.sh [--keep] <commit>
 #
@@ -33,7 +33,7 @@ READY_TIMEOUT="${READY_TIMEOUT:-90}"
 step() { printf '\n== %s ==\n' "$*"; }
 fail() {
   local code="$1"; shift
-  printf '\nRESULT: FAIL (exit %s) — %s\n' "$code" "$*"
+  printf '\nRESULT: FAIL (exit %s) - %s\n' "$code" "$*"
   if [[ -n "${NAME:-}" ]] && docker inspect "$NAME" >/dev/null 2>&1; then
     printf '\n-- last 40 lines of container logs --\n'
     docker logs --tail 40 "$NAME" 2>&1
@@ -93,7 +93,7 @@ docker exec "$NAME" sh -c "$TEST_CMD"
 status=$?
 [[ $status -eq 0 ]] || fail 15 "test command exited $status"
 
-printf '\nRESULT: PASS — commit %s built from a clean clone and passed its tests with --network none\n' "$SHORT"
+printf '\nRESULT: PASS - commit %s built from a clean clone and passed its tests with --network none\n' "$SHORT"
 if [[ $KEEP -eq 1 ]]; then
   echo "container left running: $NAME   (remove with: docker rm -f $NAME)"
 fi

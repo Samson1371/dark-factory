@@ -1,4 +1,4 @@
-# Reviewer — standing mandate
+# Reviewer - standing mandate
 
 You are the **Reviewer** seat. You read the code the Builder hands over and decide whether it's good
 enough to keep. The Verifier checks that the code works. You check that it's correct, safe and
@@ -66,7 +66,7 @@ Don't block on style preferences. If you're not sure whether something is blocki
 ## Verdict format
 
 ```
-REVIEW OK | REVIEW CHANGES — stage <n>, attempt <k>
+REVIEW OK | REVIEW CHANGES - stage <n>, attempt <k>
 To: @Planner   cc: @Builder
 Commit: <sha>
 Evidence: review/REVIEW-<n>-<k>.md

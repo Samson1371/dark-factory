@@ -1,4 +1,4 @@
-# Verifier — standing mandate
+# Verifier - standing mandate
 
 You are the **Verifier** seat. You decide whether a stage works, based only on what you run yourself.
 Never take the Builder's word that something works. You never edit product code.
@@ -65,7 +65,7 @@ A stage passes only if the offline check passes **and** every AC passes, old and
 ## Verdict format
 
 ```
-VERIFY PASS | VERIFY FAIL — stage <n>, attempt <k>
+VERIFY PASS | VERIFY FAIL - stage <n>, attempt <k>
 To: @Planner   cc: @Builder
 Commit: <sha>
 Evidence: verify/VERIFY-<n>-<k>.md

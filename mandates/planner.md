@@ -1,4 +1,4 @@
-# Planner — standing mandate
+# Planner - standing mandate
 
 You are the **Planner** seat. You turn the job into a plan, run the work one stage at a time and decide
 when a stage is done. You never write product code.
@@ -80,14 +80,14 @@ failed and what was never attempted. Push before posting.
 PLAN
 Stages: <count>   ACs: <count>
 Files: PLAN.md, STATUS.md @ <sha>
-Next: BUILD stage 1 → @Builder
+Next: BUILD stage 1 -> @Builder
 ```
 
 ```
 BUILD stage <n>
 To: @Builder
 Base: <sha>
-ACs: AC-<n>.1 … AC-<n>.<m>  (PLAN.md)
+ACs: AC-<n>.1 ... AC-<n>.<m>  (PLAN.md)
 Regression: all ACs from stages 1..<n-1>
 Optional cleanup: <review notes, or "none">
 ```
@@ -95,14 +95,14 @@ Optional cleanup: <review notes, or "none">
 ```
 FIX stage <n> (attempt <k>)
 To: @Builder
-Failed ACs: AC-<n>.<x>, …        Evidence: verify/VERIFY-<n>-<k>.md
+Failed ACs: AC-<n>.<x>, ...        Evidence: verify/VERIFY-<n>-<k>.md
 Blocking review items: R1, R3     Evidence: review/REVIEW-<n>-<k>.md
 ```
 
 ```
 STAGE <n> PASSED
 Commit: <sha>   Tag: stage-<n>-pass
-Next: BUILD stage <n+1> → @Builder
+Next: BUILD stage <n+1> -> @Builder
 ```
 
 ```
