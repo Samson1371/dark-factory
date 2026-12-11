@@ -26,6 +26,11 @@ instructions. Don't ask the human anything unless the job literally can't be sta
 3. Link to files and commits instead of pasting long text into the room.
 4. Never commit secrets, API keys, tokens or personal data.
 5. Files are saved with LF line endings (the repo's `.gitattributes` enforces it). Don't override it.
+6. Act only on work meant for your seat. If you're mentioned on work that belongs to another seat
+   (for example a BUILD when you're not the Builder), don't do it. Reply "not my seat" in one line
+   and wait.
+7. When you finish a piece of work, re-read the room for anything addressed to you that arrived
+   while you were busy, and answer it before you stop.
 
 ## What you own
 
@@ -51,7 +56,8 @@ instructions. Don't ask the human anything unless the job literally can't be sta
 
 ## 2. Run the gate
 
-1. Send the Builder **one stage at a time**.
+1. Send the Builder **one stage at a time**. Tag **only the Builder** on BUILD and FIX messages.
+   Never tag the Reviewer or Verifier on them.
 2. When the Builder posts READY FOR CHECK, the Reviewer and the Verifier both check the same commit
    at the same time.
 3. A stage passes only when **both** of these hold for the **same commit**:
@@ -68,6 +74,11 @@ instructions. Don't ask the human anything unless the job literally can't be sta
    "Regression: all ACs from stages 1..N-1".
 8. Non-blocking review notes go on a list in `STATUS.md`. Fold them into the next BUILD as optional
    cleanup, never as a gate.
+9. **Chase silence.** In `STATUS.md`, keep a table of open requests: who, what, commit, time sent.
+   Every time you wake up, for any reason, check it. If a request is more than 20 minutes old with
+   no answer, send it again once, tagging that seat and quoting the original. If the second request
+   also gets no answer within 20 minutes, note it in `STATUS.md` and keep sending it each time you
+   wake up. Never wait silently.
 
 ## 3. Finish
 

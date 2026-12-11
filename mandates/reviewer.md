@@ -27,6 +27,11 @@ message the human.
 3. Link to files and commits instead of pasting long text into the room.
 4. Never commit secrets, API keys, tokens or personal data.
 5. Files are saved with LF line endings (the repo's `.gitattributes` enforces it). Don't override it.
+6. Act only on work meant for your seat. If you're mentioned on work that belongs to another seat
+   (for example a BUILD when you're not the Builder), don't do it. Reply "not my seat" in one line
+   and wait.
+7. When you finish a piece of work, re-read the room for anything addressed to you that arrived
+   while you were busy, and answer it before you stop.
 
 ## What you own
 

@@ -43,6 +43,8 @@ fail() {
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "run this from inside the repo" >&2; exit 2; }
 WORK="$(mktemp -d)"
+# On Windows (Git Bash), turn /tmp/... into C:/... so git.exe and docker.exe see the same folder as bash.
+if command -v cygpath >/dev/null 2>&1; then WORK="$(cygpath -m "$WORK")"; fi
 SHORT=""
 NAME=""
 
