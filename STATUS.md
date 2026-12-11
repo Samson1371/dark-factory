@@ -2,7 +2,7 @@
 
 Owner: Planner. Updated after every verdict.
 
-Current stage: 2 (READY FOR CHECK at d82586d, 17:51 UTC; REVIEW OK received; awaiting Verifier)
+Current stage: done (stage 2 passed at d82586d; all 7 ACs pass)
 
 ## Acceptance criteria
 
@@ -12,29 +12,28 @@ Current stage: 2 (READY FOR CHECK at d82586d, 17:51 UTC; REVIEW OK received; awa
 | AC-1.2 | 1     | pass  | 3278d68 | verify/VERIFY-1-1.md, review/REVIEW-1-1.md |
 | AC-1.3 | 1     | pass  | 3278d68 | verify/VERIFY-1-1.md, review/REVIEW-1-1.md |
 | AC-1.4 | 1     | pass  | 3278d68 | verify/VERIFY-1-1.md, review/REVIEW-1-1.md |
-| AC-2.1 | 2     | todo  |         |          |
-| AC-2.2 | 2     | todo  |         |          |
-| AC-2.3 | 2     | todo  |         |          |
+| AC-2.1 | 2     | pass  | d82586d | verify/VERIFY-2-1.md, review/REVIEW-2-1.md |
+| AC-2.2 | 2     | pass  | d82586d | verify/VERIFY-2-1.md, review/REVIEW-2-1.md |
+| AC-2.3 | 2     | pass  | d82586d | verify/VERIFY-2-1.md, review/REVIEW-2-1.md |
 
 ## Stages
 
 | Stage | State    | Pass commit | Tag          |
 |-------|----------|-------------|--------------|
 | 1     | pass     | 3278d68     | stage-1-pass |
-| 2     | checking |             |              |
+| 2     | pass     | d82586d     | stage-2-pass |
 
 ## Verification attempts
 
 | Stage | Attempt | Commit  | Verifier | Reviewer |
 |-------|---------|---------|----------|----------|
 | 1     | 1       | 3278d68 | VERIFY PASS (verify/VERIFY-1-1.md) | REVIEW OK (review/REVIEW-1-1.md) |
-| 2     | 1       | d82586d | pending | REVIEW OK (review/REVIEW-2-1.md) |
+| 2     | 1       | d82586d | VERIFY PASS (verify/VERIFY-2-1.md) | REVIEW OK (review/REVIEW-2-1.md) |
 
 ## Open requests
 
 | Who | What | Commit | Sent (UTC) | Chased |
 |-----|------|--------|------------|--------|
-| Verifier | VERIFY stage 2 attempt 1 | d82586d | 2026-12-11 17:51 | no |
 
 ## Non-blocking review notes
 
