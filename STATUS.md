@@ -2,7 +2,7 @@
 
 Owner: Planner. Updated after every verdict.
 
-Current stage: 1 (not yet sent)
+Current stage: 1 (BUILD sent 17:46 UTC, base 013e0df)
 
 ## Acceptance criteria
 
@@ -20,7 +20,7 @@ Current stage: 1 (not yet sent)
 
 | Stage | State | Pass commit | Tag |
 |-------|-------|-------------|-----|
-| 1     | todo  |             |     |
+| 1     | building |          |     |
 | 2     | todo  |             |     |
 
 ## Verification attempts
@@ -32,6 +32,7 @@ Current stage: 1 (not yet sent)
 
 | Who | What | Commit | Sent (UTC) | Chased |
 |-----|------|--------|------------|--------|
+| Builder | BUILD stage 1 -> READY FOR CHECK | 013e0df | 2026-12-11 17:46 | no |
 
 ## Non-blocking review notes
 
