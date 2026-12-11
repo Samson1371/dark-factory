@@ -10,12 +10,19 @@ DONE report at the end. No human-written product code, and no steering in betwee
 
 | Seat     | Runtime     | Model | Owns                                         | Never does                     |
 |----------|-------------|-------|----------------------------------------------|--------------------------------|
-| Planner  | TODO        | TODO  | `PLAN.md`, `STATUS.md`, stage tags, DONE     | Writes product code            |
-| Builder  | TODO        | TODO  | Product code, tests, `Dockerfile`, `RUN.md`  | Says its own work passes       |
-| Reviewer | TODO        | TODO  | `review/`, blocking / non-blocking findings  | Edits product code             |
-| Verifier | TODO        | TODO  | `verify/`, the offline PASS/FAIL verdict     | Edits product code             |
+| Planner  | Claude Code | TODO  | `PLAN.md`, `STATUS.md`, stage tags, DONE     | Writes product code            |
+| Builder  | Claude Code | TODO  | Product code, tests, `Dockerfile`, `RUN.md`  | Says its own work passes       |
+| Reviewer | Claude Code | TODO  | `review/`, blocking / non-blocking findings  | Edits product code             |
+| Verifier | Claude Code | TODO  | `verify/`, the offline PASS/FAIL verdict     | Edits product code             |
 
-BAND handles: `@TODO/planner`, `@TODO/builder`, `@TODO/reviewer`, `@TODO/verifier`
+BAND handles:
+
+| Seat     | Handle                        |
+|----------|-------------------------------|
+| Planner  | `@bradley121388/planner`      |
+| Builder  | `@bradley121388/developer`    |
+| Reviewer | `@bradley121388/reviewer`     |
+| Verifier | `@bradley121388/verifier`     |
 
 Each seat's full instructions are in [`mandates/`](mandates/). They're loaded as that seat's standing
 prompt and **don't change between jobs**. Nothing in them names a product, endpoint, field or stack.
@@ -64,8 +71,14 @@ The run starts with this message, posted in the room. It's the only instruction 
 during the run.
 
 ```
-@<handle>/planner New job below. Run it through Builder, Reviewer and Verifier per your mandates.
+@bradley121388/planner New job below. Run it through Builder, Reviewer and Verifier per your mandates.
 Report DONE to me when the last stage passes or the deadline is close.
+
+Roster:
+Planner = @bradley121388/planner
+Builder = @bradley121388/developer
+Reviewer = @bradley121388/reviewer
+Verifier = @bradley121388/verifier
 
 --- JOB ---
 <paste the full task text exactly as published>
