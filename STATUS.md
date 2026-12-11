@@ -2,7 +2,7 @@
 
 Owner: Planner. Updated after every verdict.
 
-Current stage: 2 (READY FOR CHECK at d82586d, 17:51 UTC; awaiting Reviewer and Verifier)
+Current stage: 2 (READY FOR CHECK at d82586d, 17:51 UTC; REVIEW OK received; awaiting Verifier)
 
 ## Acceptance criteria
 
@@ -28,13 +28,12 @@ Current stage: 2 (READY FOR CHECK at d82586d, 17:51 UTC; awaiting Reviewer and V
 | Stage | Attempt | Commit  | Verifier | Reviewer |
 |-------|---------|---------|----------|----------|
 | 1     | 1       | 3278d68 | VERIFY PASS (verify/VERIFY-1-1.md) | REVIEW OK (review/REVIEW-1-1.md) |
-| 2     | 1       | d82586d | pending | pending |
+| 2     | 1       | d82586d | pending | REVIEW OK (review/REVIEW-2-1.md) |
 
 ## Open requests
 
 | Who | What | Commit | Sent (UTC) | Chased |
 |-----|------|--------|------------|--------|
-| Reviewer | REVIEW stage 2 attempt 1 | d82586d | 2026-12-11 17:51 | no |
 | Verifier | VERIFY stage 2 attempt 1 | d82586d | 2026-12-11 17:51 | no |
 
 ## Non-blocking review notes
@@ -45,3 +44,10 @@ From review/REVIEW-1-1.md (stage 1, 3278d68). Optional cleanup, never a gate. Fo
 - N2 test/todos.test.js:71 port line matched on one raw stdout chunk with no test timeout; a split line hangs instead of failing
 - N3 src/app.js:102 Number() on very long id strings loses precision above 2^53
 - N4 Dockerfile:2 base image pinned by tag, not digest
+
+Stage 2 handoff (d82586d): N2-N4 done; N1 bounded (requestTimeout 30 s) rather than changed.
+
+From review/REVIEW-2-1.md (stage 2, d82586d). Open; no later stage to fold them into, listed as known gaps.
+
+- N1 RUN.md:31 with requestTimeout set Node can answer 408; error line lists only 400/404/405/413
+- N2 src/app.js:120 PATCH validates the body before the id lookup, so unknown id + bad body gives 400 not 404 (consistency only)
