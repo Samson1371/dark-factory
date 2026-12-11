@@ -19,11 +19,14 @@ The port defaults to `8080`; set the `PORT` environment variable to change it.
 
 ## API
 
-| Request              | Body                   | Success                  |
-|----------------------|------------------------|--------------------------|
-| `POST /todos`        | `{"title":"buy milk"}` | `201` with `{id, title}` |
-| `GET /todos`         |                        | `200` with an array      |
-| `DELETE /todos/<id>` |                        | `204`                    |
+| Request                   | Body                   | Success                        |
+|---------------------------|------------------------|--------------------------------|
+| `POST /todos`             | `{"title":"buy milk"}` | `201` with `{id, title, done}` |
+| `GET /todos`              |                        | `200` with an array            |
+| `GET /todos?done=true`    |                        | `200` with the done to-dos     |
+| `GET /todos?done=false`   |                        | `200` with the not-done to-dos |
+| `PATCH /todos/<id>`       | `{"done":true}`        | `200` with the to-do           |
+| `DELETE /todos/<id>`      |                        | `204`                          |
 
 Errors are returned as `{"error": "..."}` with status `400`, `404`, `405` or `413`.
 
