@@ -2,42 +2,42 @@
 
 Owner: Planner. Updated after every verdict.
 
-Current stage: 1 (READY FOR CHECK at 3278d68, 17:48 UTC; REVIEW OK received; awaiting Verifier)
+Current stage: 2 (stage 1 passed at 3278d68; BUILD stage 2 sent 17:50 UTC)
 
 ## Acceptance criteria
 
-| AC     | Stage | State | Commit | Evidence |
-|--------|-------|-------|--------|----------|
-| AC-1.1 | 1     | todo  |        |          |
-| AC-1.2 | 1     | todo  |        |          |
-| AC-1.3 | 1     | todo  |        |          |
-| AC-1.4 | 1     | todo  |        |          |
-| AC-2.1 | 2     | todo  |        |          |
-| AC-2.2 | 2     | todo  |        |          |
-| AC-2.3 | 2     | todo  |        |          |
+| AC     | Stage | State | Commit  | Evidence |
+|--------|-------|-------|---------|----------|
+| AC-1.1 | 1     | pass  | 3278d68 | verify/VERIFY-1-1.md, review/REVIEW-1-1.md |
+| AC-1.2 | 1     | pass  | 3278d68 | verify/VERIFY-1-1.md, review/REVIEW-1-1.md |
+| AC-1.3 | 1     | pass  | 3278d68 | verify/VERIFY-1-1.md, review/REVIEW-1-1.md |
+| AC-1.4 | 1     | pass  | 3278d68 | verify/VERIFY-1-1.md, review/REVIEW-1-1.md |
+| AC-2.1 | 2     | todo  |         |          |
+| AC-2.2 | 2     | todo  |         |          |
+| AC-2.3 | 2     | todo  |         |          |
 
 ## Stages
 
-| Stage | State | Pass commit | Tag |
-|-------|-------|-------------|-----|
-| 1     | checking |          |     |
-| 2     | todo  |             |     |
+| Stage | State    | Pass commit | Tag          |
+|-------|----------|-------------|--------------|
+| 1     | pass     | 3278d68     | stage-1-pass |
+| 2     | building |             |              |
 
 ## Verification attempts
 
-| Stage | Attempt | Commit | Verifier | Reviewer |
-|-------|---------|--------|----------|----------|
-| 1     | 1       | 3278d68 | pending | REVIEW OK (review/REVIEW-1-1.md) |
+| Stage | Attempt | Commit  | Verifier | Reviewer |
+|-------|---------|---------|----------|----------|
+| 1     | 1       | 3278d68 | VERIFY PASS (verify/VERIFY-1-1.md) | REVIEW OK (review/REVIEW-1-1.md) |
 
 ## Open requests
 
 | Who | What | Commit | Sent (UTC) | Chased |
 |-----|------|--------|------------|--------|
-| Verifier | VERIFY stage 1 attempt 1 | 3278d68 | 2026-12-11 17:48 | no |
+| Builder | BUILD stage 2 -> READY FOR CHECK | 3278d68 | 2026-12-11 17:50 | no |
 
 ## Non-blocking review notes
 
-From review/REVIEW-1-1.md (stage 1, 3278d68). Optional cleanup for the next BUILD, never a gate.
+From review/REVIEW-1-1.md (stage 1, 3278d68). Optional cleanup, never a gate. Folded into BUILD stage 2.
 
 - N1 src/app.js:47 oversized body is drained to the end before 413; a streaming client holds the socket until Node's 300 s requestTimeout
 - N2 test/todos.test.js:71 port line matched on one raw stdout chunk with no test timeout; a split line hangs instead of failing
