@@ -1,4 +1,4 @@
-# Setup steps: add the Lead seat and run practice job 2
+# Setup steps: add the Lead seat and run a practice job
 
 Do these in order. Each step says where to do it.
 
@@ -69,7 +69,8 @@ git push -u origin practice-run-2
 ## 8. Start the practice run (Band Desktop room)
 
 1. Open `FACTORY.md` and copy the message under **The one human message**.
-2. Open `practice/JOB-2.md` and copy the job text between the two `--- JOB ---` lines.
+2. Open the practice job and copy the job text between the two `--- JOB ---` lines. Use
+   `practice/JOB-3-security.md` (security system API). `practice/JOB-2.md` (inventory) is a spare.
 3. Paste the job where the message says `<paste the full task text exactly as published>`.
 4. Post it in the room.
 
@@ -78,7 +79,8 @@ Then hands off. Don't type in the room until the Lead posts DONE. The rules say 
 ## 9. Watch for these
 
 - The Lead sends every order, and every seat reports back to the Lead.
-- In stage 3, the Planner marks the old name rule as superseded.
+- In stage 3, the Planner marks the replaced rule as superseded (the "What to watch for" list in
+  the job file says which one).
 - If the Verifier fails a stage, the FIX goes back to the Builder through the Lead.
 - Tags show up on GitHub: on the repo page, click the branch menu, then the **Tags** tab.
 - Commits show names like **Builder seat** and **Verifier seat**.
