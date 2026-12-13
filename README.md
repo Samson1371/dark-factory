@@ -1,11 +1,13 @@
 # Dark Factory
 
-Entry for the Dark Factory Hackathon (Starfield Labs × BAND, Dec 14–21, 2026).
+Entry for the Dark Factory Hackathon (Starfield Labs x BAND, Dec 14-21, 2026).
 
-Four AI coding agents in one BAND Desktop room take a single job message and deliver a working
-service with no human-written product code:
+Five AI coding agents in one BAND Desktop room take a single job message and deliver a working
+service with no human-written product code. They run with one chain of command:
 
-- **Planner** breaks the job into stages and numbered acceptance criteria, and runs the gate.
+- **Lead** takes the job, gives every order, collects every report, decides pass or fix, and reports
+  DONE with an after-action review.
+- **Planner** breaks the job into stages and numbered acceptance criteria.
 - **Builder** writes the code, the tests and the container.
 - **Reviewer** reads every change for correctness, safety and maintainability.
 - **Verifier** rebuilds every handoff from a clean clone and runs it with no network.
