@@ -1,20 +1,23 @@
-# Dark Factory
+# Dark Factory - team Forwardops
 
-Entry for the Dark Factory Hackathon (Starfield Labs x BAND, Dec 14-21, 2026).
+Entry for the Dark Factory Hackathon (Starfield Labs x BAND, Dec 14-21, 2026). Track: exposure.
 
-Five AI coding agents in one BAND Desktop room take a single job message and deliver a working
-service with no human-written product code. They run with one chain of command:
+Five Claude Code seats in one Band Desktop room build a service one stage at a time from a single
+job message, with no human-written product code. One chain of command runs through the Lead:
 
-- **Lead** takes the job, gives every order, collects every report, decides pass or fix, and reports
-  DONE with an after-action review.
-- **Planner** breaks the job into stages and numbered acceptance criteria.
-- **Builder** writes the code, the tests and the container.
-- **Reviewer** reads every change for correctness, safety and maintainability.
-- **Verifier** rebuilds every handoff from a clean clone and runs it with no network.
+- **Lead** opens each stage, gives every order, collects every report, decides pass or fix, and
+  reports DONE with an after-action review.
+- **Planner** turns each stage's spec into numbered acceptance criteria.
+- **Developer** writes the code, the tests and the container for the current stage.
+- **Reviewer** reads every change against the spec for correctness, safety and maintainability.
+- **Verifier** runs the event's checks in their strictest mode, plus its own check of every AC.
 
 A stage passes only when the Reviewer and the Verifier both approve the same commit.
 
-- How the factory works: [FACTORY.md](FACTORY.md)
+## How to read this repository
+
+- How the factory works and how to stand it up: [FACTORY.md](FACTORY.md)
 - Seat instructions: [mandates/](mandates/)
-- Offline check: [verify/checks/offline_check.sh](verify/checks/offline_check.sh)
-- How to run the service: `RUN.md` (written by the Builder during the run)
+- The services the factory built: `stage-1/` ... `stage-4/`, each with its own `RUN.md`
+- The room log: `room.json`. Token use: `usage.json`
+- The seats' working files: `PLAN.md`, `STATUS.md`, `AAR.md`, `review/`, `verify/`

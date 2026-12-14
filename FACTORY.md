@@ -1,161 +1,144 @@
 # FACTORY.md
 
-A five-seat software factory that runs in one BAND Desktop room, organized like a small unit with one
-chain of command. The human posts one job message to the Lead. The Lead gives every order and receives
-every report. The Planner plans, the Builder builds, and the Reviewer and Verifier check each stage
-independently. The human gets one DONE report at the end. No human-written product code, and no
-steering in between.
+A five-seat software factory that runs in one Band Desktop room with one chain of command. The
+human posts one job message to the Lead. The Lead opens one stage at a time, gives every order
+and receives every report. The Planner turns the stage's spec into acceptance criteria, the
+Developer builds, and the Reviewer and Verifier check every handoff independently. The human gets
+one DONE report at the end. No human-written product code, and no steering in between.
 
-> Lines marked **TODO** get filled in before submitting.
+> Lines marked **TODO** are filled in from the submitted run.
 
 ## Seats
 
-| Seat     | Runtime     | Model | Owns                                                  | Never does                         |
-|----------|-------------|-------|-------------------------------------------------------|------------------------------------|
-| Lead     | Claude Code | TODO  | Orders, `STATUS.md`, stage tags, pushes, `AAR.md`, DONE | Writes code, tests or the plan     |
-| Planner  | Claude Code | TODO  | `PLAN.md`                                             | Writes code or gives orders        |
-| Builder  | Claude Code | TODO  | Product code, tests, `Dockerfile`, `RUN.md`           | Says its own work passes           |
-| Reviewer | Claude Code | TODO  | `review/`, blocking / non-blocking findings           | Edits product code                 |
-| Verifier | Claude Code | TODO  | `verify/`, the offline PASS/FAIL verdict              | Edits product code                 |
+| Seat      | Harness     | Model             | Effort | Owns                                                    |
+|-----------|-------------|-------------------|--------|---------------------------------------------------------|
+| Lead      | Claude Code | claude-opus-5-5   | high   | Stage gating, orders, `STATUS.md`, tags, pushes, `AAR.md`, DONE |
+| Planner   | Claude Code | claude-opus-5-5   | high   | `PLAN.md`: acceptance criteria per stage                |
+| Developer | Claude Code | claude-opus-5-5   | high   | Product code, tests, `Dockerfile`, `RUN.md` per stage   |
+| Reviewer  | Claude Code | claude-opus-5-5   | high   | `review/`: blocking and non-blocking findings           |
+| Verifier  | Claude Code | claude-opus-5-5   | high   | `verify/`: the PASS/FAIL verdict from running the checks |
 
-BAND handles:
+Each seat's full instructions are in [`mandates/`](mandates/), one file per seat, named after the
+seat as Band Desktop shows it. Each starts with its `Harness:`, `Model:` and `Effort:` lines. They
+don't change between jobs and name nothing about any particular problem.
 
-| Seat     | Handle                        |
-|----------|-------------------------------|
-| Lead     | `@bradley121388/lead`         |
-| Planner  | `@bradley121388/planner`      |
-| Builder  | `@bradley121388/developer`    |
-| Reviewer | `@bradley121388/reviewer`     |
-| Verifier | `@bradley121388/verifier`     |
+## How it's designed, and why
 
-Each seat's full instructions are in [`mandates/`](mandates/). They're loaded as that seat's standing
-prompt and **don't change between jobs**. Nothing in them names a product, endpoint, field or stack.
-
-## How it's designed
-
-- **One chain of command.** Only the Lead gives orders, and every seat reports only to the Lead. The
-  room reads as a clean record of orders and reports, and nothing moves without the Lead.
-- **Every order carries intent.** Each order opens with an `Intent:` line that says what done looks
-  like, so a seat can make a sensible call without stopping to ask.
-- **Nobody grades their own work.** The Builder writes code but can't pass it. The Reviewer and the
-  Verifier judge it but can't change it. The Lead decides but touches no code. The Planner writes the
-  plan but doesn't run it.
-- **Two independent checks.** The Verifier asks "does it work?" by running it. The Reviewer asks "is it
-  correct, safe and maintainable?" by reading it. They check the same commit in parallel, and a stage
-  passes only when both say yes.
-- **Evidence over claims.** Every verdict links an evidence file in `verify/` or `review/`. The
-  Builder's report is only used to find the commit.
-- **Specific failures.** Every requirement becomes a numbered AC, so a FAIL names exactly what broke
-  and the fix loop stays small. After 3 fails on the same AC, the Lead orders a re-plan instead of
-  looping.
-- **Requirement changes are tracked.** When a later stage changes an earlier rule, the Planner marks
-  the old AC superseded instead of deleting it, so the history shows why a test changed.
-- **No silent seats.** The Lead keeps an open-orders table and re-sends any order that goes 20 minutes
-  without a reply.
-- **Offline from a clean clone, every time.** `verify/checks/offline_check.sh` clones the commit into
-  an empty temp folder, builds it, runs it with `--network none` and runs its tests inside the
-  container. The Builder runs it before reporting and the Verifier runs it to decide.
-- **Who did what is in the git history.** Each seat commits under its own name (`Builder seat`,
-  `Verifier seat` and so on), and only the Lead pushes.
-- **After-action review.** The Lead ends every run with `AAR.md`: what was asked, what passed, what the
-  checks caught and what it would change.
+- **One chain of command.** Only the Lead gives orders and every seat reports only to the Lead,
+  so the room reads as a clean record of orders and reports. *Cost:* every handoff takes an extra
+  hop through the Lead.
+- **One stage at a time.** Only the Lead opens a stage's spec, and only after the stage before it
+  passed. A passed stage's folder is frozen. Requirements arrive the way they do on real work.
+- **Self-contained handoffs.** Every order pastes the complete task and the complete spec for the
+  stage, split into numbered parts when long. No seat has to dig through the room. *Cost:* long
+  messages, so more tokens per handoff.
+- **Every requirement becomes an AC.** The Planner turns each requirement in the spec into a
+  numbered, checkable acceptance criterion, and marks which ones a shipped check covers. The rest
+  get the Verifier's own checks. This is how the factory builds to the spec instead of the tests.
+- **Nobody grades their own work.** The Developer can't pass its work. The Reviewer and Verifier
+  judge but can't change it. The Lead decides but touches no code.
+- **Two independent checks on the same commit.** The Verifier asks "does it run and pass?" by
+  running the job's checks in their strictest mode plus its own AC checks. The Reviewer asks "is
+  it right against the spec, safe and maintainable?" by reading it. Both must pass.
+- **Specific failures, bounded loops.** A FIX names exactly which ACs failed with evidence. After
+  3 fails on one AC the Lead orders a re-plan instead of looping.
+- **No silent seats.** The Lead re-sends any order with no reply after 20 minutes.
+- **No human in the loop.** No seat asks the human anything. A blocker is recorded as the outcome.
+- **Who did what is in git.** Each seat commits under its own name. Only the Lead pushes.
+- **After-action review.** The Lead ends every run with `AAR.md`.
 
 ## Flow
 
 ```
-Human --job--> Lead --PLAN REQUEST--> Planner --PLAN READY--> Lead
+Human --job--> Lead: opens stage n only after stage n-1 passed
                  |
-                 +--BUILD n--> Builder --READY FOR CHECK--> Lead
+                 +--PLAN REQUEST (spec pasted)--> Planner --PLAN READY (ACs pasted)--> Lead
+                 +--BUILD (task + spec + ACs)---> Developer --READY FOR CHECK--> Lead
+                 +--CHECK (same, + commit)------> Reviewer --REVIEW OK / CHANGES--+
+                 |                           \--> Verifier --VERIFY PASS / FAIL----+--> Lead
                  |
-                 +--CHECK n--> Reviewer --REVIEW OK / CHANGES--+
-                 |         \-> Verifier --VERIFY PASS / FAIL----+--> Lead
+                 |   both pass on one commit -> tag stage-n-pass, push, freeze, open stage n+1
+                 |   either fails            -> one FIX to Developer with all evidence
+                 |   same AC fails 3 times   -> REPLAN to Planner, then a fresh BUILD
                  |
-                 |   both pass on the same commit -> tag stage-n-pass, push, next BUILD
-                 |   either fails                 -> FIX to Builder (failed ACs + blocking items)
-                 |   same AC fails 3 times        -> REPLAN to Planner, then fresh BUILD
-                 |
-                 +--DONE + AAR.md--> Human   (after the last stage, or near the deadline)
+                 +--AAR.md + DONE--> Human
 ```
 
-1. Lead reads the job and orders the Planner to write `PLAN.md` (stages, numbered ACs, assumptions).
-2. Lead checks the plan, creates `STATUS.md` and sends stage 1 to the Builder.
-3. Builder implements it, writes a test for each AC, runs the offline check and reports a commit.
-4. Lead orders the Reviewer and Verifier to check that commit. They work in parallel and each report a
-   verdict with evidence.
-5. Either one fails: the Lead sends one combined FIX and the loop goes back to step 3.
-6. Both pass: the Lead tags `stage-<n>-pass`, pushes and sends the next stage.
-7. Lead writes `AAR.md` and reports DONE to the human with an honest list of what passed and what
-   didn't.
+## Stand it up
 
-## The one human message
+1. Create five seats in Band Desktop: Lead, Planner, Developer, Reviewer, Verifier. Paste each
+   seat's file from `mandates/` into its instructions. Use Claude Code with the models above.
+2. Put all five in one room. Check that each seat answers an `@handle` message.
+3. Create an empty result repository with a `.gitattributes` that forces LF line endings, and
+   give every seat its absolute path.
+4. Clear any saved memory or global instructions the seats would load, so the room holds all the
+   input.
+5. Post the job message below to the Lead. Then stay out of the room until DONE.
 
-The run starts with this message, posted in the room. It's the only instruction the human gives
-during the run.
+## The job message
+
+Fill in the paths and post it as the only human message of the run.
 
 ```
-@bradley121388/lead New job below. Run it through the factory per your mandate.
-Report DONE to me when the last stage passes or the deadline is close.
+@<lead handle> New job. Run it through the factory per your mandate. Report DONE when the last
+stage passes or the run has to stop.
 
 Roster:
-Lead = @bradley121388/lead
-Planner = @bradley121388/planner
-Builder = @bradley121388/developer
-Reviewer = @bradley121388/reviewer
-Verifier = @bradley121388/verifier
+Lead = @<lead handle>
+Planner = @<planner handle>
+Developer = @<developer handle>
+Reviewer = @<reviewer handle>
+Verifier = @<verifier handle>
 
---- JOB ---
-<paste the full task text exactly as published>
+Workspace root: <absolute path>
+Kickoff package (specs and checks): <absolute path>
+Track: <track name>
+Result repository: <absolute path>   (commit here; the Lead pushes)
+Stages: <n>. Folder per stage: stage-1/ ... stage-<n>/, each a complete service with its own
+Dockerfile, RUN.md and source. Stage n starts as a copy of stage n-1 (no nested .git).
+
+Specs, one per stage (open each only when its stage starts):
+  <path>/spec/stage-1.md ... stage-<n>.md
+
+How to check a stage (one check at a time on this machine):
+  fast:  <exact command for a quick check of stage N>
+  final: <exact command for the isolated check of stage N>
+A stage folder counts when the check prints "<the line that means it counts>".
+
+Build each stage from its own spec, starting from the previous stage's code. Do not open a later
+spec until the stage before it is complete, and do not change a stage folder once the next spec
+is open. Keep every seat busy within the current stage.
 ```
 
-## Repo layout
+## Repository layout (the submission)
 
 ```
-FACTORY.md                  this file
-README.md                   short overview
-mandates/                   lead.md, planner.md, builder.md, reviewer.md, verifier.md  (generic)
-verify/checks/              offline_check.sh  (generic clean-clone, no-network check)
-practice/                   practice jobs used to drill the factory before the event
-.gitattributes              forces LF line endings so scripts run in Linux containers
-PLAN.md                     written by the Planner during the run
-STATUS.md, AAR.md           written by the Lead during the run
-RUN.md, Dockerfile, src...  written by the Builder during the run
-review/                     Reviewer evidence, one file per review
-verify/VERIFY-*.md          Verifier evidence, one file per attempt
-room-export/                BAND Desktop room export, added after the run
+README.md        team, track, how to read this repository
+FACTORY.md       this file
+mandates/        lead.md, planner.md, developer.md, reviewer.md, verifier.md
+room.json        the room, downloaded from Band (Download full session), unchanged
+usage.json       token use per model, from the event's usage command
+stage-1/ ...     one complete service per finished stage
+PLAN.md, STATUS.md, AAR.md, review/, verify/   written by the seats during the run
 ```
 
-## Reproduce the result
+## Measured cost and time
 
-```bash
-git clone <repo-url> && cd dark-factory
-bash verify/checks/offline_check.sh stage-<n>-pass     # or any commit sha
-```
+**TODO** from the submitted run (`usage.json`, `STATUS.md`, `AAR.md`):
 
-Requires git, bash (Git Bash on Windows) and Docker.
+| Stage | Wall-clock time | Check rounds | FIX orders | Tokens / spend |
+|-------|-----------------|--------------|------------|----------------|
+| 1     |                 |              |            |                |
 
-## Run log
+## How the factory catches and recovers from bad work
 
-**TODO** after the run:
+**TODO**: one real example from the submitted run: what the Reviewer or Verifier caught, the
+FIX that went back, and the commit that fixed it.
 
-- Kickoff message posted: <date/time>
-- Final commit: `<sha>`
-- Stages passed: <list>
-- Check rounds: <count> (<count> FAIL or CHANGES -> fixed)
-- Human messages during the run: 1 (the job)
-- After-action review: `AAR.md`
-- Room export: `room-export/<file>`
-- Demo video: <link>
+## What we tried that didn't work
 
-## What went wrong / what I'd change
-
-**TODO**: a few honest lines on where the seats got stuck, any loops and what the factory missed.
-Start from the Lead's `AAR.md`.
-
-## Submission checklist
-
-- [ ] Public repo with `mandates/`, `FACTORY.md`, `AAR.md` and the room export
-- [ ] Mandates unchanged since kickoff (generic)
-- [ ] Stage tags are on GitHub (`git ls-remote --tags origin`)
-- [ ] Final commit passes `offline_check.sh` from a fresh clone
-- [ ] Demo video under 5 minutes, with the room recording in it
-- [ ] Run log and "what went wrong" filled in
+- A four-seat version where the Planner also ran the stage gate. The Planner ended up doing two
+  jobs, so we split out a Lead that only coordinates.
+- Practice run 1: stage tags were made as plain tags, which `git push --follow-tags` skips, so
+  they never reached GitHub. The Lead now makes annotated tags and pushes each one by name.
+- **TODO**: anything else from the practice runs.
