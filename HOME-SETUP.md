@@ -93,17 +93,17 @@ cd C:\Users\bradl\Documents\dark-factory
 git pull
 ```
 
-All five mandates changed, and `builder.md` is now `developer.md` because your Band seat is
-called Developer.
+The factory is now four seats: Lead, Developer, Reviewer, Verifier. The Lead does the planning
+itself, so `planner.md` is gone, and `builder.md` is now `developer.md` to match your Band seat.
 
 ## 9. Update the seats in Band Desktop
 
-For each seat, replace its Instructions with the whole file:
+**Remove the Planner seat** from your rooms (you can delete it in Band, or just leave it out of
+new rooms). Then, for each of the four seats, replace its Instructions with the whole file:
 
 | Seat      | File                     |
 |-----------|--------------------------|
 | Lead      | `mandates\lead.md`       |
-| Planner   | `mandates\planner.md`    |
 | Developer | `mandates\developer.md`  |
 | Reviewer  | `mandates\reviewer.md`   |
 | Verifier  | `mandates\verifier.md`   |
@@ -117,11 +117,11 @@ Also:
 - **Memory:** if `C:\Users\bradl\.claude\CLAUDE.md` exists, rename it to `CLAUDE.md.off` for the
   run. The rules say anything a seat loads from outside the room counts as hidden human input.
 
-Restart all five seats and click **Recheck**. All five should be green.
+Restart all four seats and click **Recheck**. All four should be green.
 
 ## 10. Practice on the toy track
 
-Make a **new room** (for example `toy-practice`) and add all five seats. Post this as the only
+Make a **new room** (for example `toy-practice`) and add the four seats. Post this as the only
 message, then stay out until the Lead says DONE:
 
 ```
@@ -129,7 +129,6 @@ message, then stay out until the Lead says DONE:
 
 Roster:
 Lead = @bradley121388/lead
-Planner = @bradley121388/planner
 Developer = @bradley121388/developer
 Reviewer = @bradley121388/reviewer
 Verifier = @bradley121388/verifier

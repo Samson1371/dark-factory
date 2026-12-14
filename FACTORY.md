@@ -1,9 +1,8 @@
 # FACTORY.md
 
-A five-seat software factory that runs in one Band Desktop room with one chain of command. The
-human posts one job message to the Lead. The Lead opens one stage at a time, gives every order
-and receives every report. The Planner turns the stage's spec into acceptance criteria, the
-Developer builds, and the Reviewer and Verifier check every handoff independently. The human gets
+A four-seat software factory that runs in one Band Desktop room with one chain of command. The
+human posts one job message to the Lead. The Lead opens one stage at a time, turns its spec into
+acceptance criteria, gives every order and receives every report. The Developer builds, and the Reviewer and Verifier check every handoff independently. The human gets
 one DONE report at the end. No human-written product code, and no steering in between.
 
 > Lines marked **TODO** are filled in from the submitted run.
@@ -12,8 +11,7 @@ one DONE report at the end. No human-written product code, and no steering in be
 
 | Seat      | Harness     | Model             | Effort | Owns                                                    |
 |-----------|-------------|-------------------|--------|---------------------------------------------------------|
-| Lead      | Claude Code | claude-opus-5-5   | high   | Stage gating, orders, `STATUS.md`, tags, pushes, `AAR.md`, DONE |
-| Planner   | Claude Code | claude-opus-5-5   | high   | `PLAN.md`: acceptance criteria per stage                |
+| Lead      | Claude Code | claude-opus-5-5   | high   | Stage gating, `PLAN.md`, orders, `STATUS.md`, tags, pushes, `AAR.md`, DONE |
 | Developer | Claude Code | claude-opus-5-5   | high   | Product code, tests, `Dockerfile`, `RUN.md` per stage   |
 | Reviewer  | Claude Code | claude-opus-5-5   | high   | `review/`: blocking and non-blocking findings           |
 | Verifier  | Claude Code | claude-opus-5-5   | high   | `verify/`: the PASS/FAIL verdict from running the checks |
@@ -24,6 +22,8 @@ don't change between jobs and name nothing about any particular problem.
 
 ## How it's designed, and why
 
+- **The Lead plans what it commands.** The seat that opens a stage's spec also writes its
+  acceptance criteria, so there's no handoff between reading the spec and ordering the work.
 - **One chain of command.** Only the Lead gives orders and every seat reports only to the Lead,
   so the room reads as a clean record of orders and reports. *Cost:* every handoff takes an extra
   hop through the Lead.
@@ -32,7 +32,7 @@ don't change between jobs and name nothing about any particular problem.
 - **Self-contained handoffs.** Every order pastes the complete task and the complete spec for the
   stage, split into numbered parts when long. No seat has to dig through the room. *Cost:* long
   messages, so more tokens per handoff.
-- **Every requirement becomes an AC.** The Planner turns each requirement in the spec into a
+- **Every requirement becomes an AC.** The Lead turns each requirement in the spec into a
   numbered, checkable acceptance criterion, and marks which ones a shipped check covers. The rest
   get the Verifier's own checks. This is how the factory builds to the spec instead of the tests.
 - **Nobody grades their own work.** The Developer can't pass its work. The Reviewer and Verifier
@@ -41,7 +41,7 @@ don't change between jobs and name nothing about any particular problem.
   running the job's checks in their strictest mode plus its own AC checks. The Reviewer asks "is
   it right against the spec, safe and maintainable?" by reading it. Both must pass.
 - **Specific failures, bounded loops.** A FIX names exactly which ACs failed with evidence. After
-  3 fails on one AC the Lead orders a re-plan instead of looping.
+  3 fails on one AC the Lead rewrites or splits the AC instead of looping.
 - **No silent seats.** The Lead re-sends any order with no reply after 20 minutes.
 - **No human in the loop.** No seat asks the human anything. A blocker is recorded as the outcome.
 - **Who did what is in git.** Each seat commits under its own name. Only the Lead pushes.
@@ -52,23 +52,23 @@ don't change between jobs and name nothing about any particular problem.
 ```
 Human --job--> Lead: opens stage n only after stage n-1 passed
                  |
-                 +--PLAN REQUEST (spec pasted)--> Planner --PLAN READY (ACs pasted)--> Lead
+                 +--writes PLAN.md: every requirement in the spec -> numbered AC
                  +--BUILD (task + spec + ACs)---> Developer --READY FOR CHECK--> Lead
                  +--CHECK (same, + commit)------> Reviewer --REVIEW OK / CHANGES--+
                  |                           \--> Verifier --VERIFY PASS / FAIL----+--> Lead
                  |
                  |   both pass on one commit -> tag stage-n-pass, push, freeze, open stage n+1
                  |   either fails            -> one FIX to Developer with all evidence
-                 |   same AC fails 3 times   -> REPLAN to Planner, then a fresh BUILD
+                 |   same AC fails 3 times   -> Lead rewrites the AC, then a fresh BUILD
                  |
                  +--AAR.md + DONE--> Human
 ```
 
 ## Stand it up
 
-1. Create five seats in Band Desktop: Lead, Planner, Developer, Reviewer, Verifier. Paste each
+1. Create four seats in Band Desktop: Lead, Developer, Reviewer, Verifier. Paste each
    seat's file from `mandates/` into its instructions. Use Claude Code with the models above.
-2. Put all five in one room. Check that each seat answers an `@handle` message.
+2. Put all four in one room. Check that each seat answers an `@handle` message.
 3. Create an empty result repository with a `.gitattributes` that forces LF line endings, and
    give every seat its absolute path.
 4. Clear any saved memory or global instructions the seats would load, so the room holds all the
@@ -85,7 +85,6 @@ stage passes or the run has to stop.
 
 Roster:
 Lead = @<lead handle>
-Planner = @<planner handle>
 Developer = @<developer handle>
 Reviewer = @<reviewer handle>
 Verifier = @<verifier handle>
@@ -115,7 +114,7 @@ is open. Keep every seat busy within the current stage.
 ```
 README.md        team, track, how to read this repository
 FACTORY.md       this file
-mandates/        lead.md, planner.md, developer.md, reviewer.md, verifier.md
+mandates/        lead.md, developer.md, reviewer.md, verifier.md
 room.json        the room, downloaded from Band (Download full session), unchanged
 usage.json       token use per model, from the event's usage command
 stage-1/ ...     one complete service per finished stage
@@ -137,8 +136,9 @@ FIX that went back, and the commit that fixed it.
 
 ## What we tried that didn't work
 
-- A four-seat version where the Planner also ran the stage gate. The Planner ended up doing two
-  jobs, so we split out a Lead that only coordinates.
+- A five-seat version with a separate Planner. Every stage paid an extra handoff and another
+  seat re-reading the room, for work the Lead already had in hand after reading the spec. We
+  merged planning into the Lead.
 - Practice run 1: stage tags were made as plain tags, which `git push --follow-tags` skips, so
   they never reached GitHub. The Lead now makes annotated tags and pushes each one by name.
 - **TODO**: anything else from the practice runs.
