@@ -74,6 +74,7 @@ You should see the harness help text.
 ## 7. Make the toy practice repo (regular PowerShell)
 
 ```powershell
+git -C C:\Users\bradl\Documents\dark-factory pull
 cd C:\Users\bradl\band\band-work
 mkdir toy-result
 cd toy-result
@@ -82,18 +83,15 @@ git config core.autocrlf false
 Copy-Item C:\Users\bradl\Documents\dark-factory\.gitattributes .
 mkdir verify\checks
 Copy-Item C:\Users\bradl\Documents\dark-factory\verify\checks\offline_check.sh verify\checks\
+Copy-Item -Recurse C:\Users\bradl\Documents\dark-factory\mandates .
+Copy-Item C:\Users\bradl\Documents\dark-factory\FACTORY.md, C:\Users\bradl\Documents\dark-factory\README.md .
 git add .
-git commit -m "Empty result repository"
+git commit -m "Factory files: mandates, FACTORY.md, README.md"
 ```
 
-## 8. Get the new mandates (regular PowerShell)
+## 8. About the new mandates
 
-```powershell
-cd C:\Users\bradl\Documents\dark-factory
-git pull
-```
-
-The factory is now four seats: Lead, Developer, Reviewer, Verifier. The Lead does the planning
+You pulled them in step 7. The factory is now four seats: Lead, Developer, Reviewer, Verifier. The Lead does the planning
 itself, so `planner.md` is gone, and `builder.md` is now `developer.md` to match your Band seat.
 
 ## 9. Update the seats in Band Desktop
@@ -146,6 +144,8 @@ How to check a stage N (one check at a time on this machine; use a new --out fol
   fast:  wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness run --track toy --repo /mnt/c/Users/bradl/band/band-work/toy-result --stage N --out /mnt/c/Users/bradl/band/band-work/checks/<new-name>"
   final: the same command with --mode isolated added
 A stage-N folder counts when the check prints "claimed stage: N". The next stage's suite is expected to fail.
+Repository check (layout, seat files, credential scan): wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness check /mnt/c/Users/bradl/band/band-work/toy-result --track toy"
+  (room.json and usage.json are added by the human after the run; ignore findings about them)
 
 Build each stage from its own spec, starting from the previous stage's code. Do not open a later spec until the stage before it is complete, and do not change a stage folder once the next spec is open. Keep every seat busy within the current stage.
 ```

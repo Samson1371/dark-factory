@@ -103,6 +103,8 @@ How to check a stage (one check at a time on this machine):
   fast:  <exact command for a quick check of stage N>
   final: <exact command for the isolated check of stage N>
 A stage folder counts when the check prints "<the line that means it counts>".
+Repository check (layout, seat files, credential scan): <exact command>
+  (room.json and usage.json are added by the human after the run; ignore findings about them)
 
 Build each stage from its own spec, starting from the previous stage's code. Do not open a later
 spec until the stage before it is complete, and do not change a stage folder once the next spec

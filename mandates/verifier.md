@@ -87,9 +87,12 @@ seat running a heavy check during a check round.
    For each AC record the command, what the AC says should happen, what happened, and PASS or FAIL.
 4. **Stated limits.** Test the limits the spec sets: concurrent requests, response time, restart
    without a clean shutdown, data volume.
-5. **Objectives.** If the plan has `OBJ-` entries and the job ships a way to estimate them, run it
+5. **Submission checks.** If the job ships an offline check of the repository itself (layout,
+   seat files, credential scan), run it on the result repository every round. Any finding is a
+   FAIL, except findings about files the job says the human adds after the run.
+6. **Objectives.** If the plan has `OBJ-` entries and the job ships a way to estimate them, run it
    and report the number next to the baseline's. It informs the Lead; it isn't pass or fail.
-6. Write the evidence file, commit it under your seat's name
+7. Write the evidence file, commit it under your seat's name
    (`git -c user.name="Verifier seat" -c user.email="verifier@factory.local" commit -m "VERIFY stage <n> attempt <k>: <verdict>"`),
    stop anything you started, and post your verdict to the Lead.
 

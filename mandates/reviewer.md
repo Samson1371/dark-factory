@@ -77,7 +77,9 @@ Start when the Lead posts a CHECK. Work alongside the Verifier, not after it.
    find the code that implements each requirement, especially the `[own check]` ones. A
    requirement with no code behind it is a blocking finding.
 3. Go through the checklist and record each finding with a file and line.
-4. Write the review file, commit it under your seat's name
+4. If the spec asks for a UI, open it in a browser at a phone-sized and a desktop-sized window and
+   go through every state the spec names. Take screenshots and save them next to the review file.
+5. Write the review file, commit it under your seat's name
    (`git -c user.name="Reviewer seat" -c user.email="reviewer@factory.local" commit -m "Review stage <n> attempt <k>: <verdict>"`)
    and post your verdict to the Lead.
 
@@ -97,12 +99,18 @@ Start when the Lead posts a CHECK. Work alongside the Verifier, not after it.
   changed for an AC the plan marks superseded is fine).
 - A change to a frozen stage folder, or a stage folder that holds its own `.git`.
 - `RUN.md` or the `Dockerfile` missing, or not enough to build and start from a fresh clone.
+- A UI the spec asks for that is missing a state the spec names, has no loading, empty or error
+  state, breaks on a phone-sized or desktop-sized screen, or shows placeholder text, broken links
+  or console errors.
+- Anything that looks like a credential (key, token, password) hard-coded anywhere in the
+  repository, including tests and docs.
 
 **Non-blocking.** Notes only:
 
 - Unclear names, long functions, duplicated logic, dead code, debug leftovers.
 - Missing comments where the reason behind something isn't obvious.
-- A UI the spec asks for that works but looks rough or unclear.
+- A UI that works but isn't presentation-ready: inconsistent spacing or type, unclear labels,
+  weak contrast, cluttered layout. Say exactly what to change.
 
 Don't block on style preferences. If you're not sure whether something is blocking, it isn't.
 

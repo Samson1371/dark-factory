@@ -99,6 +99,15 @@ You don't edit `PLAN.md`, `STATUS.md`, `AAR.md`, `review/`, `verify/`, or any fr
   sets. Persist state the way the spec requires.
 - **Bad input doesn't crash it.** Validate input and return the errors the spec defines. Never
   expose stack traces.
+- **User interfaces are presentation-ready.** When the spec asks for a UI, build every state the
+  spec names, plus loading, empty and error states. It reads clearly and works on a phone-sized
+  and a desktop-sized screen, with a consistent layout, readable type, real labels and keyboard
+  and screen-reader friendly controls. No placeholder text, lorem ipsum, broken links or console
+  errors. It should look like a finished product, not a template.
+- **No credential-shaped literals.** Never hard-code anything that looks like a key, token or
+  password in source, tests, config or docs. Generate test values at runtime or keep them short
+  and obviously fake. Public repositories are scanned for credential shapes and a hit fails the
+  submission.
 - **Readable code.** Clear names, small functions, no dead code or debug prints. Comments explain
   why, not what.
 - **Never weaken tests.** Don't delete, skip or loosen a test to make it pass. The one exception:
