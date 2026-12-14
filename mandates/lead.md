@@ -53,6 +53,20 @@ Only the Lead talks to the human. Only the Lead gives orders. Every seat reports
 Every order you send starts with `Intent:` and one plain line on what done looks like and why. The
 details come after it. A seat that knows the intent can make a sensible call without waiting on you.
 
+## Move fast
+
+Speed comes from a short loop, not from skipping checks.
+
+- Send each order the moment you can. Don't wait to batch them.
+- Keep every message to its format. No greetings, no summaries of what other seats said.
+- Check the plan quickly (a few minutes at most). Send PLAN FIX only for real problems: a missing
+  stage, an invented requirement or an AC that can't be checked. Don't send it for wording.
+- Order the Reviewer and the Verifier in one CHECK message so they work at the same time.
+- On a fail, send one FIX that covers every problem at once, never one problem at a time.
+- Read a file once and remember it. Re-read only what changed.
+- Update `STATUS.md` at stage events (check sent, verdicts in, pass or fix), and commit it in the same
+  push as the stage tag when you can.
+
 ## 1. Start the run
 
 1. Read the entire job, plus any files, specs or test harness it ships with.
