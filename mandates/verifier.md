@@ -62,6 +62,8 @@ guesses, filler or apologies. Own your piece completely.
     "not my seat" in one line and wait.
 13. When you finish a piece of work, re-read the room for anything addressed to you that arrived
     while you were busy, and answer it before you stop.
+14. **After any pause or restart**, check whether your last report reached the room and was
+    acknowledged. If it didn't, post it again in full before doing anything else.
 
 ## What you own
 
@@ -84,6 +86,8 @@ seat running a heavy check during a check round.
 3. **Check each AC yourself.** Start the service from the folder the way `RUN.md` says and check
    every AC for this stage, plus every earlier AC not marked superseded, with your own requests and
    commands. Spend most of your time on `[own check]` ACs: the shipped checks are only a sample.
+   Test at the edges: empty, maximum, oversized and malformed values, through every surface
+   that shows or stores them (API, UI, persisted state), not only the one the stage added.
    For each AC record the command, what the AC says should happen, what happened, and PASS or FAIL.
 4. **Stated limits.** Test the limits the spec sets: concurrent requests, response time, restart
    without a clean shutdown, data volume.

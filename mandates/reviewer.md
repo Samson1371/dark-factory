@@ -62,6 +62,8 @@ guesses, filler or apologies. Own your piece completely.
     "not my seat" in one line and wait.
 13. When you finish a piece of work, re-read the room for anything addressed to you that arrived
     while you were busy, and answer it before you stop.
+14. **After any pause or restart**, check whether your last report reached the room and was
+    acknowledged. If it didn't, post it again in full before doing anything else.
 
 ## What you own
 

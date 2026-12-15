@@ -143,4 +143,12 @@ FIX that went back, and the commit that fixed it.
   merged planning into the Lead.
 - Practice run 1: stage tags were made as plain tags, which `git push --follow-tags` skips, so
   they never reached GitHub. The Lead now makes annotated tags and pushes each one by name.
-- **TODO**: anything else from the practice runs.
+- Toy practice run (all 4 stages passed): the run stalled 8.5 hours when two seats hit a plan
+  usage limit, and one finished report never reached the room. Every seat now re-posts its last
+  report after any pause, and the submitted run uses a plan with headroom.
+- Toy practice run, stage 4: the Verifier passed a commit the Reviewer rejected. A later stage
+  allowed much larger values, and the page from an earlier stage showed them wrong. The Lead now
+  adds "still holds at the new extremes" ACs whenever a stage widens an input, and the Verifier
+  tests edge values through every surface, not only the new one.
+- Toy practice run, stage 4: the Lead sent a FIX before the second verdict arrived, so the fix
+  went out in two parts. The Lead now waits for both verdicts and sends one FIX.

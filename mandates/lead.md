@@ -63,6 +63,8 @@ guesses, filler or apologies. Own your piece completely.
     "not my seat" in one line and wait.
 13. When you finish a piece of work, re-read the room for anything addressed to you that arrived
     while you were busy, and answer it before you stop.
+14. **After any pause or restart**, check whether your last report reached the room and was
+    acknowledged. If it didn't, post it again in full before doing anything else.
 
 ## What you own
 
@@ -116,7 +118,9 @@ Nothing from a later stage. Then write its section of `PLAN.md`:
    states the measure and how the band can estimate it with the tools the job ships.
 5. **Carried-forward rules.** From stage 2 on, list every earlier AC this stage changes and mark it
    `superseded by AC-<x>.<y>`, with the spec text that changes it. Every other earlier AC still
-   applies to this stage's folder.
+   applies to this stage's folder. When this stage widens what an input can be (larger values,
+   new types, more items, more callers), name every earlier AC that stores, computes with or
+   displays that input, and add an AC that it still holds at the new extremes.
 6. **Assumptions.** For anything ambiguous, take the most literal reading, write it as `A<n>` and
    move on.
 
@@ -132,8 +136,9 @@ Commit `PLAN.md` under your seat's name.
    spec and AC list pasted in.
 4. A stage passes only when **both** hold for the **same commit**: `VERIFY PASS` from the
    Verifier and `REVIEW OK` from the Reviewer.
-5. Either one fails: send the Developer one FIX that lists every failed AC and every blocking
-   review item, with the evidence files. Don't soften the findings.
+5. Either one fails: wait for the other verdict, then send the Developer one FIX that lists every
+   failed AC and every blocking review item, with the evidence files. Don't soften the findings.
+   If the other verdict is more than 20 minutes late, chase it before sending the FIX.
 6. **Stage passes:** tag it and push. Use an annotated tag and push the tag by name:
    ```
    git -c user.name="Lead seat" -c user.email="lead@factory.local" tag -a stage-<n>-pass -m "stage <n> passed" <sha>
