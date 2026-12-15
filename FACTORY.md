@@ -77,6 +77,12 @@ Human --job--> Lead: opens stage n only after stage n-1 passed
 
 ## The job message
 
+We dispatch **one stage per room**: a fresh room for each stage, with one job message as its
+only human input. Usage limits can reset between stages, and each room's delivery time counts
+only its own work. The room logs are committed as `room-1.json` ... `room-4.json`.
+`RUN-STAGES.md` in the factory repository has the exact messages we used. The general shape,
+for a run of all stages in one room, is below.
+
 Fill in the paths and post it as the only human message of the run.
 
 ```
@@ -117,7 +123,7 @@ is open. Keep every seat busy within the current stage.
 README.md        team, track, how to read this repository
 FACTORY.md       this file
 mandates/        lead.md, developer.md, reviewer.md, verifier.md
-room.json        the room, downloaded from Band (Download full session), unchanged
+room-1.json ...  one room per stage, each downloaded from Band (Download full session), unchanged
 usage.json       token use per model, from the event's usage command
 stage-1/ ...     one complete service per finished stage
 PLAN.md, STATUS.md, AAR.md, review/, verify/   written by the seats during the run

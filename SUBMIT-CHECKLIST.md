@@ -39,8 +39,8 @@ Status: **[x]** handled by the factory, **[ ]** a step you do yourself.
 - [x] Folder names `stage-1` ... `stage-4`, each a full service carried forward.
 - [x] No credential-shaped strings: the Developer never hard-codes keys or tokens, the Reviewer
       blocks them, and the Verifier runs the repository check every round.
-- [ ] `room.json`: Band console > room > Download > **Download full session**, saved unchanged.
-      Read it for anything private before you commit.
+- [ ] One room per stage: `room-1.json` ... `room-4.json`, each from Download > **Download full
+      session**, saved unchanged. No `room.json` alongside them. Read each for anything private.
 - [ ] `usage.json`: `python -m harness usage <workspace> --out <result repo>/usage.json`.
 - [ ] Run `python -m harness check <result repo> --track exposure` on a **fresh clone**. It must
       come back clean.
@@ -50,7 +50,8 @@ Status: **[x]** handled by the factory, **[ ]** a step you do yourself.
 - [x] The job message is the only human input. No seat asks you anything or waits on you.
 - [x] Only one stage's spec is open at a time, and passed stage folders are frozen.
 - [x] Every handoff pastes the complete task and spec.
-- [ ] Fresh room and fresh result repo for the real run. Practice rooms don't get submitted.
+- [ ] Fresh room for every stage, and a fresh result repo. Practice rooms don't get submitted.
+- [ ] Nothing typed in a stage's room after its job message. Each stage dispatched once.
 - [ ] Clear saved memory: rename `C:\Users\bradl\.claude\CLAUDE.md` if it exists.
 - [ ] Don't type in the room until the Lead posts DONE. Not even "looks good".
 - [ ] Never amend, rebase or squash the seats' commits. Never commit code into `stage-N/` yourself.

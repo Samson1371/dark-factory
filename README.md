@@ -18,5 +18,5 @@ A stage passes only when the Reviewer and the Verifier both approve the same com
 - How the factory works and how to stand it up: [FACTORY.md](FACTORY.md)
 - Seat instructions: [mandates/](mandates/)
 - The services the factory built: `stage-1/` ... `stage-4/`, each with its own `RUN.md`
-- The room log: `room.json`. Token use: `usage.json`
+- The room logs, one per stage: `room-1.json` ... `room-4.json`. Token use: `usage.json`
 - The seats' working files: `PLAN.md`, `STATUS.md`, `AAR.md`, `review/`, `verify/`
