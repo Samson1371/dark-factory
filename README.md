@@ -2,8 +2,8 @@
 
 Entry for the Dark Factory Hackathon (Starfield Labs x BAND, Dec 14-21, 2026). Track: exposure.
 
-Four Claude Code seats in one Band Desktop room build a service one stage at a time from a single
-job message, with no human-written product code. One chain of command runs through the Lead:
+Four Claude Code seats in one Band Desktop room build a service one stage at a time, one job message per
+stage, with no human-written product code. One chain of command runs through the Lead:
 
 - **Lead** opens each stage, turns its spec into numbered acceptance criteria, gives every order, collects every report, decides pass or fix, and
   reports DONE with an after-action review.
