@@ -29,8 +29,24 @@ git config core.autocrlf false
 git log --oneline
 ```
 
-The last line should show exactly one commit. Then in Band, restart all four seats so they
-load the latest mandates.
+The last line should show exactly one commit.
+
+Clear what the practice and first attempt left behind:
+
+```powershell
+git -C C:\Users\bradl\band\band-work\result push origin --delete stage-1-pass
+docker ps -aq | ForEach-Object { docker rm -f $_ }
+Get-ChildItem $env:USERPROFILE\.claude\projects -Recurse -Filter MEMORY.md -ErrorAction SilentlyContinue | Select-Object FullName
+```
+
+The first line removes the old stage tag from GitHub (it prints "deleted" or says it doesn't
+exist). The second removes leftover containers from earlier runs. If the third lists any
+files, rename each one to `MEMORY.md.off`: memory from practice runs counts as hidden human
+input.
+
+In Band, for each of the four seats: Runtime > **Session name**, change it to something new
+(for example `run2`), save, then **Restart**. A new session name makes the seat start with an
+empty conversation instead of remembering the earlier rooms. Check the **Skills** tab is empty.
 
 ## Each stage
 
