@@ -35,12 +35,13 @@ Clear what the practice and first attempt left behind:
 
 ```powershell
 git -C C:\Users\bradl\band\band-work\result push origin --delete stage-1-pass
+git -C C:\Users\bradl\band\band-work\result tag -d stage-1-pass
 docker ps -aq | ForEach-Object { docker rm -f $_ }
 Get-ChildItem $env:USERPROFILE\.claude\projects -Recurse -Filter MEMORY.md -ErrorAction SilentlyContinue | Select-Object FullName
 ```
 
-The first line removes the old stage tag from GitHub (it prints "deleted" or says it doesn't
-exist). The second removes leftover containers from earlier runs. If the third lists any
+The first two lines remove the old stage tag from GitHub and from the fresh clone (they print
+"deleted", or say it doesn't exist). The second removes leftover containers from earlier runs. If the third lists any
 files, rename each one to `MEMORY.md.off`: memory from practice runs counts as hidden human
 input.
 
