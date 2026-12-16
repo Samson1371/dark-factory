@@ -45,13 +45,15 @@ The first two lines remove the old stage tag from GitHub and from the fresh clon
 files, rename each one to `MEMORY.md.off`: memory from practice runs counts as hidden human
 input.
 
-In Band, for each of the four seats: Runtime > **Session name**, change it to something new
-(for example `run2`), save, then **Restart**. A new session name makes the seat start with an
-empty conversation instead of remembering the earlier rooms. Check the **Skills** tab is empty.
+In Band, restart all four seats and check each one's **Skills** tab is empty. Band gives every
+seat a separate conversation per room, so a brand-new room starts each seat with no memory of
+earlier rooms. That's why every stage of this run uses a new room name (`run2-stage-N`), never
+one used before.
 
 ## Each stage
 
-1. Band > Rooms > **+ New**, named `exposure-stage-N` (N = the stage number).
+1. Band > Rooms > **+ New**, named `run2-stage-N` (N = the stage number). Never reuse an
+   older room or room name.
 2. Add Lead, Developer, Reviewer, Verifier. Nobody else.
 3. Paste that stage's message below into the room's Chat and send it.
 4. Hands off until the Lead posts DONE.
