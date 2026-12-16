@@ -113,7 +113,7 @@ Kickoff package: C:\Users\bradl\band\starfield-buildathon-2026
 Track: exposure
 Result repository: C:\Users\bradl\band\band-work\result   (commit here; the Lead pushes to origin, branch main, and pushes the stage tag)
 This job builds stage-2/ only: a complete service with its own Dockerfile, RUN.md and source.
-Stages 1..1 are complete and frozen (tags stage-1-pass .. stage-1-pass). Start stage-2/ as a copy of stage-1/ (no nested .git) and extend it. Do not change any earlier stage folder.
+Stage 1 is complete and frozen (tag stage-1-pass). Start stage-2/ as a copy of stage-1/ (no nested .git) and extend it. Do not change any earlier stage folder.
 
 Material for this stage (open only these; nothing from a later stage):
   Spec: C:\Users\bradl\band\starfield-buildathon-2026\challenges\exposure\spec\stage-2.md
