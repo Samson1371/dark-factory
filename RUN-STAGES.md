@@ -45,6 +45,20 @@ The first two lines remove the old stage tag from GitHub and from the fresh clon
 files, rename each one to `MEMORY.md.off`: memory from practice runs counts as hidden human
 input.
 
+Move everything the first attempt left in the workspace out of it, so no seat can find old
+work (some of it is stage 2 code):
+
+```powershell
+$arc = "$env:USERPROFILE\attempt-1-archive"
+New-Item -ItemType Directory -Force $arc | Out-Null
+cd C:\Users\bradl\band\band-work
+Move-Item result-attempt-1, checks, dev-scratch, lead-scratch, verifier-scratch, devtools, toy-result, scratch_*.py $arc
+New-Item -ItemType Directory checks | Out-Null
+Get-ChildItem C:\Users\bradl\band\band-work
+```
+
+The last line should list only `checks` and `result`.
+
 In Band, restart all four seats and check each one's **Skills** tab is empty. Band gives every
 seat a separate conversation per room, so a brand-new room starts each seat with no memory of
 earlier rooms. That's why every stage of this run uses a new room name (`run2-stage-N`), never
