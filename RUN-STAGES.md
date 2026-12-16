@@ -13,28 +13,24 @@ waiting doesn't count toward delivery time because each room only counts its own
 
 ## One-time setup (before stage 1)
 
-1. On GitHub, create a new **public** repository named `forwardops-exposure`. Leave it empty
-   (no README, no .gitignore, no license).
-2. In regular PowerShell:
+The GitHub repository `forwardops-exposure` already holds the factory files (mandates,
+FACTORY.md, README.md, .gitattributes and the offline check script) as its only commit.
+
+In regular PowerShell:
 
 ```powershell
 git -C C:\Users\bradl\Documents\dark-factory pull
+git -C C:\Users\bradl\band\starfield-buildathon-2026 pull
 cd C:\Users\bradl\band\band-work
+Rename-Item result result-attempt-1
 git clone https://github.com/Samson1371/forwardops-exposure result
 cd result
 git config core.autocrlf false
-Copy-Item C:\Users\bradl\Documents\dark-factory\.gitattributes .
-mkdir verify\checks
-Copy-Item C:\Users\bradl\Documents\dark-factory\verify\checks\offline_check.sh verify\checks\
-Copy-Item -Recurse C:\Users\bradl\Documents\dark-factory\mandates .
-Copy-Item C:\Users\bradl\Documents\dark-factory\FACTORY.md, C:\Users\bradl\Documents\dark-factory\README.md .
-git add .
-git commit -m "Factory files: mandates, FACTORY.md, README.md"
-git branch -M main
-git push -u origin main
+git log --oneline
 ```
 
-3. In Band, restart all four seats so they load the latest mandates.
+The last line should show exactly one commit. Then in Band, restart all four seats so they
+load the latest mandates.
 
 ## Each stage
 
@@ -81,7 +77,7 @@ Material for this stage (open only these; nothing from a later stage):
 How to check stage 1 (one check at a time on this machine; use a new --out folder name every run, e.g. ex-s1-01, ex-s1-02):
   fast:  wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness run --track exposure --repo /mnt/c/Users/bradl/band/band-work/result --stage 1 --out /mnt/c/Users/bradl/band/band-work/checks/<new-name>"
   final: the same command with --mode isolated added
-stage-1/ counts when the check prints "claimed stage: 1". Aim for 100% of its suites: every failed check lowers the score. The check also runs the next stage's suite, which is expected to fail: read only the claimed-stage line from it, never its test names or logs.
+stage-1/ counts when the check prints "claimed stage: 1 on the shipped checks". Aim for 100% of its suites: every failed check lowers the score. The check also runs the next stage's suite, which is expected to fail: read only the claimed-stage line from it, never its test names or logs.
 Repository check (layout, seat files, credential scan): wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness check /mnt/c/Users/bradl/band/band-work/result --track exposure"
   (room-N.json and usage.json are added by the human after the run; ignore findings about them)
 
@@ -123,7 +119,7 @@ Material for this stage (open only these; nothing from a later stage):
 How to check stage 2 (one check at a time on this machine; use a new --out folder name every run, e.g. ex-s2-01, ex-s2-02):
   fast:  wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness run --track exposure --repo /mnt/c/Users/bradl/band/band-work/result --stage 2 --out /mnt/c/Users/bradl/band/band-work/checks/<new-name>"
   final: the same command with --mode isolated added
-stage-2/ counts when the check prints "claimed stage: 2". Aim for 100% of its suites: every failed check lowers the score. The check also runs the next stage's suite, which is expected to fail: read only the claimed-stage line from it, never its test names or logs.
+stage-2/ counts when the check prints "claimed stage: 2 on the shipped checks". Aim for 100% of its suites: every failed check lowers the score. The check also runs the next stage's suite, which is expected to fail: read only the claimed-stage line from it, never its test names or logs.
 Repository check (layout, seat files, credential scan): wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness check /mnt/c/Users/bradl/band/band-work/result --track exposure"
   (room-N.json and usage.json are added by the human after the run; ignore findings about them)
 
@@ -165,7 +161,7 @@ Material for this stage (open only these; nothing from a later stage):
 How to check stage 3 (one check at a time on this machine; use a new --out folder name every run, e.g. ex-s3-01, ex-s3-02):
   fast:  wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness run --track exposure --repo /mnt/c/Users/bradl/band/band-work/result --stage 3 --out /mnt/c/Users/bradl/band/band-work/checks/<new-name>"
   final: the same command with --mode isolated added
-stage-3/ counts when the check prints "claimed stage: 3". Aim for 100% of its suites: every failed check lowers the score. The check also runs the next stage's suite, which is expected to fail: read only the claimed-stage line from it, never its test names or logs.
+stage-3/ counts when the check prints "claimed stage: 3 on the shipped checks". Aim for 100% of its suites: every failed check lowers the score. The check also runs the next stage's suite, which is expected to fail: read only the claimed-stage line from it, never its test names or logs.
 Repository check (layout, seat files, credential scan): wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness check /mnt/c/Users/bradl/band/band-work/result --track exposure"
   (room-N.json and usage.json are added by the human after the run; ignore findings about them)
 
@@ -207,7 +203,7 @@ Material for this stage (open only these; nothing from a later stage):
 How to check stage 4 (one check at a time on this machine; use a new --out folder name every run, e.g. ex-s4-01, ex-s4-02):
   fast:  wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness run --track exposure --repo /mnt/c/Users/bradl/band/band-work/result --stage 4 --out /mnt/c/Users/bradl/band/band-work/checks/<new-name>"
   final: the same command with --mode isolated added
-stage-4/ counts when the check prints "claimed stage: 4". Aim for 100% of its suites: every failed check lowers the score.
+stage-4/ counts when the check prints "claimed stage: 4 on the shipped checks". Aim for 100% of its suites: every failed check lowers the score.
 Repository check (layout, seat files, credential scan): wsl -d Ubuntu-24.04 -e bash -lc "cd /mnt/c/Users/bradl/band/starfield-buildathon-2026 && ~/harness-venv/bin/python -m harness check /mnt/c/Users/bradl/band/band-work/result --track exposure"
   (room-N.json and usage.json are added by the human after the run; ignore findings about them)
 

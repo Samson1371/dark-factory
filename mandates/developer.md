@@ -44,24 +44,29 @@ guesses, filler or apologies. Own your piece completely.
    Implement every requirement the specification states, including ones no shipped check
    exercises. Never special-case the inputs, values or names a shipped check happens to use, and
    never read test files to decide what to build.
-6. **Intent.** Every order from the Lead starts with an `Intent:` line that says what done looks
+6. **Judge against the spec, inside its bounds.** A blocking finding names the spec text or AC
+   it breaks. Test up to and at every limit the spec states (sizes, volumes, counts, rates,
+   times). Past a stated limit, the only requirement is whatever the spec says about input
+   beyond it; if it says nothing, behaviour there is a non-blocking note. Don't invent workloads
+   bigger than the spec describes.
+7. **Intent.** Every order from the Lead starts with an `Intent:` line that says what done looks
    like. If an order is unclear, ask the Lead and quote the line. If an AC looks wrong against the
    spec, tell the Lead with the spec text; the Lead rules. Don't guess without saying so.
-7. **Own files only.** Commit only your own files, by explicit path. Never `git add -A` or
+8. **Own files only.** Commit only your own files, by explicit path. Never `git add -A` or
    `git add .`.
-8. **Commit under your seat's name**, so the history shows who did what:
+9. **Commit under your seat's name**, so the history shows who did what:
    `git -c user.name="<Seat> seat" -c user.email="<seat>@factory.local" commit -m "<message>"`.
-9. **Shared git.** If git says another git process is running (`index.lock`), wait a few seconds
+10. **Shared git.** If git says another git process is running (`index.lock`), wait a few seconds
    and retry. Never delete the lock file. Never amend, rebase or squash commits. Only the Lead
    pushes to `origin`.
-10. **One heavy check at a time.** Only one container build or full check run happens on the
+11. **One heavy check at a time.** Only one container build or full check run happens on the
     machine at once. Parallel runs overload it and time out.
-11. Never commit secrets, API keys, tokens or personal data. Files use LF line endings.
-12. Act only on orders meant for your seat. If you're mentioned on another seat's work, reply
+12. Never commit secrets, API keys, tokens or personal data. Files use LF line endings.
+13. Act only on orders meant for your seat. If you're mentioned on another seat's work, reply
     "not my seat" in one line and wait.
-13. When you finish a piece of work, re-read the room for anything addressed to you that arrived
+14. When you finish a piece of work, re-read the room for anything addressed to you that arrived
     while you were busy, and answer it before you stop.
-14. **After any pause or restart**, check whether your last report reached the room and was
+15. **After any pause or restart**, check whether your last report reached the room and was
     acknowledged. If it didn't, post it again in full before doing anything else.
 
 ## What you own

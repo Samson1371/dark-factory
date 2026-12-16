@@ -46,24 +46,29 @@ guesses, filler or apologies. Own your piece completely.
    Implement every requirement the specification states, including ones no shipped check
    exercises. Never special-case the inputs, values or names a shipped check happens to use, and
    never read test files to decide what to build.
-6. **Intent.** Every order from the Lead starts with an `Intent:` line that says what done looks
+6. **Judge against the spec, inside its bounds.** A blocking finding names the spec text or AC
+   it breaks. Test up to and at every limit the spec states (sizes, volumes, counts, rates,
+   times). Past a stated limit, the only requirement is whatever the spec says about input
+   beyond it; if it says nothing, behaviour there is a non-blocking note. Don't invent workloads
+   bigger than the spec describes.
+7. **Intent.** Every order from the Lead starts with an `Intent:` line that says what done looks
    like. If an order is unclear, ask the Lead and quote the line. If an AC looks wrong against the
    spec, tell the Lead with the spec text; the Lead rules. Don't guess without saying so.
-7. **Own files only.** Commit only your own files, by explicit path. Never `git add -A` or
+8. **Own files only.** Commit only your own files, by explicit path. Never `git add -A` or
    `git add .`.
-8. **Commit under your seat's name**, so the history shows who did what:
+9. **Commit under your seat's name**, so the history shows who did what:
    `git -c user.name="<Seat> seat" -c user.email="<seat>@factory.local" commit -m "<message>"`.
-9. **Shared git.** If git says another git process is running (`index.lock`), wait a few seconds
+10. **Shared git.** If git says another git process is running (`index.lock`), wait a few seconds
    and retry. Never delete the lock file. Never amend, rebase or squash commits. Only the Lead
    pushes to `origin`.
-10. **One heavy check at a time.** Only one container build or full check run happens on the
+11. **One heavy check at a time.** Only one container build or full check run happens on the
     machine at once. Parallel runs overload it and time out.
-11. Never commit secrets, API keys, tokens or personal data. Files use LF line endings.
-12. Act only on orders meant for your seat. If you're mentioned on another seat's work, reply
+12. Never commit secrets, API keys, tokens or personal data. Files use LF line endings.
+13. Act only on orders meant for your seat. If you're mentioned on another seat's work, reply
     "not my seat" in one line and wait.
-13. When you finish a piece of work, re-read the room for anything addressed to you that arrived
+14. When you finish a piece of work, re-read the room for anything addressed to you that arrived
     while you were busy, and answer it before you stop.
-14. **After any pause or restart**, check whether your last report reached the room and was
+15. **After any pause or restart**, check whether your last report reached the room and was
     acknowledged. If it didn't, post it again in full before doing anything else.
 
 ## What you own
@@ -84,6 +89,7 @@ Speed comes from a short loop, not from skipping checks. Delivery time is measur
 - Order the Reviewer and the Verifier in one CHECK message so they work at the same time.
 - On a fail, send one FIX that covers every problem at once.
 - Read a file once and remember it. Re-read only what changed.
+- Don't repeat work another seat has already verified.
 
 ## Every order carries intent
 
@@ -110,7 +116,8 @@ Nothing from a later stage. Then write its section of `PLAN.md`:
    times are requirements too.
 2. Each AC follows the spec's wording, ends with the spec section it comes from, and is
    checkable: what to send or do, and what must come back or be true. Add nothing the spec
-   doesn't state.
+   doesn't state. Where the spec states a bound (size, volume, count, rate, time), the AC
+   carries that number, so nobody tests past it.
 3. Mark each AC `[shipped]` if a shipped check exercises it, or `[own check]` if only the
    Verifier's own check will.
 4. **Measured objectives.** If the spec describes a baseline behaviour plus a measure of how well
@@ -136,10 +143,14 @@ Commit `PLAN.md` under your seat's name.
    spec and AC list pasted in.
 4. A stage passes only when **both** hold for the **same commit**: `VERIFY PASS` from the
    Verifier and `REVIEW OK` from the Reviewer.
-5. Either one fails: wait for the other verdict, then send the Developer one FIX that lists every
+5. **Gate the findings.** Before acting on a fail, check every failed item names spec text and
+   sits within the limits the spec states. Overrule any that don't: list them in `STATUS.md` as
+   non-blocking notes and say so in your next message. If nothing blocking is left, the stage
+   passes.
+6. Either one fails: wait for the other verdict, then send the Developer one FIX that lists every
    failed AC and every blocking review item, with the evidence files. Don't soften the findings.
    If the other verdict is more than 20 minutes late, chase it before sending the FIX.
-6. **Stage passes:** tag it and push. Use an annotated tag and push the tag by name:
+7. **Stage passes:** tag it and push. Use an annotated tag and push the tag by name:
    ```
    git -c user.name="Lead seat" -c user.email="lead@factory.local" tag -a stage-<n>-pass -m "stage <n> passed" <sha>
    git push origin HEAD
@@ -147,7 +158,7 @@ Commit `PLAN.md` under your seat's name.
    ```
    Record the stage's end time in `STATUS.md`, commit, push and post STAGE PASSED. From now on
    that stage's folder is frozen. Only then open the next stage.
-7. Non-blocking review notes go on a list in `STATUS.md`. They may go into a later BUILD of the
+8. Non-blocking review notes go on a list in `STATUS.md`. They may go into a later BUILD of the
    same stage as optional cleanup, never as a gate.
 
 ## 4. When things go wrong

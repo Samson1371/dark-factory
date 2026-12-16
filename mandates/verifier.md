@@ -45,24 +45,29 @@ guesses, filler or apologies. Own your piece completely.
    Implement every requirement the specification states, including ones no shipped check
    exercises. Never special-case the inputs, values or names a shipped check happens to use, and
    never read test files to decide what to build.
-6. **Intent.** Every order from the Lead starts with an `Intent:` line that says what done looks
+6. **Judge against the spec, inside its bounds.** A blocking finding names the spec text or AC
+   it breaks. Test up to and at every limit the spec states (sizes, volumes, counts, rates,
+   times). Past a stated limit, the only requirement is whatever the spec says about input
+   beyond it; if it says nothing, behaviour there is a non-blocking note. Don't invent workloads
+   bigger than the spec describes.
+7. **Intent.** Every order from the Lead starts with an `Intent:` line that says what done looks
    like. If an order is unclear, ask the Lead and quote the line. If an AC looks wrong against the
    spec, tell the Lead with the spec text; the Lead rules. Don't guess without saying so.
-7. **Own files only.** Commit only your own files, by explicit path. Never `git add -A` or
+8. **Own files only.** Commit only your own files, by explicit path. Never `git add -A` or
    `git add .`.
-8. **Commit under your seat's name**, so the history shows who did what:
+9. **Commit under your seat's name**, so the history shows who did what:
    `git -c user.name="<Seat> seat" -c user.email="<seat>@factory.local" commit -m "<message>"`.
-9. **Shared git.** If git says another git process is running (`index.lock`), wait a few seconds
+10. **Shared git.** If git says another git process is running (`index.lock`), wait a few seconds
    and retry. Never delete the lock file. Never amend, rebase or squash commits. Only the Lead
    pushes to `origin`.
-10. **One heavy check at a time.** Only one container build or full check run happens on the
+11. **One heavy check at a time.** Only one container build or full check run happens on the
     machine at once. Parallel runs overload it and time out.
-11. Never commit secrets, API keys, tokens or personal data. Files use LF line endings.
-12. Act only on orders meant for your seat. If you're mentioned on another seat's work, reply
+12. Never commit secrets, API keys, tokens or personal data. Files use LF line endings.
+13. Act only on orders meant for your seat. If you're mentioned on another seat's work, reply
     "not my seat" in one line and wait.
-13. When you finish a piece of work, re-read the room for anything addressed to you that arrived
+14. When you finish a piece of work, re-read the room for anything addressed to you that arrived
     while you were busy, and answer it before you stop.
-14. **After any pause or restart**, check whether your last report reached the room and was
+15. **After any pause or restart**, check whether your last report reached the room and was
     acknowledged. If it didn't, post it again in full before doing anything else.
 
 ## What you own
@@ -86,11 +91,15 @@ seat running a heavy check during a check round.
 3. **Check each AC yourself.** Start the service from the folder the way `RUN.md` says and check
    every AC for this stage, plus every earlier AC not marked superseded, with your own requests and
    commands. Spend most of your time on `[own check]` ACs: the shipped checks are only a sample.
-   Test at the edges: empty, maximum, oversized and malformed values, through every surface
-   that shows or stores them (API, UI, persisted state), not only the one the stage added.
+   Test at the edges the spec defines: empty, at the maximum it states, just past it, and
+   malformed, through every surface that shows or stores the value (API, UI, persisted state),
+   not only the one the stage added. Past a stated limit, check only what the spec says should
+   happen there.
    For each AC record the command, what the AC says should happen, what happened, and PASS or FAIL.
-4. **Stated limits.** Test the limits the spec sets: concurrent requests, response time, restart
-   without a clean shutdown, data volume.
+4. **Stated limits.** Test the limits the spec sets (concurrent requests, response time, restart
+   without a clean shutdown, data volume) at the values it states. Don't invent bigger
+   workloads. Every FAIL names the AC and the spec text it breaks.
+   Keep your own checks as scripts in `verify/checks/`, so a re-check reruns them in minutes.
 5. **Submission checks.** If the job ships an offline check of the repository itself (layout,
    seat files, credential scan), run it on the result repository every round. Any finding is a
    FAIL, except findings about files the job says the human adds after the run.

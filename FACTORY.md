@@ -41,7 +41,11 @@ don't change between jobs and name nothing about any particular problem.
   running the job's checks in their strictest mode plus its own AC checks. The Reviewer asks "is
   it right against the spec, safe and maintainable?" by reading it. Both must pass.
 - **Specific failures, bounded loops.** A FIX names exactly which ACs failed with evidence. After
-  3 fails on one AC the Lead rewrites or splits the AC instead of looping.
+  3 fails on one AC the Lead rewrites or splits the AC once, then rules on any further fail from
+  the spec text alone.
+- **Checks stay inside the spec.** Every blocking finding cites spec text and stays within the
+  limits the spec states. The Lead overrules findings that don't, so checkers can't push the
+  build into workloads the spec never asks for.
 - **No silent seats.** The Lead re-sends any order with no reply after 20 minutes.
 - **No human in the loop.** No seat asks the human anything. A blocker is recorded as the outcome.
 - **Who did what is in git.** Each seat commits under its own name. Only the Lead pushes.
@@ -156,5 +160,12 @@ FIX that went back, and the commit that fixed it.
   allowed much larger values, and the page from an earlier stage showed them wrong. The Lead now
   adds "still holds at the new extremes" ACs whenever a stage widens an input, and the Verifier
   tests edge values through every surface, not only the new one.
+- First submitted attempt, stage 2: the run spent 6 check rounds and about 14 hours on one
+  requirement. The Reviewer and Verifier kept testing imports thousands of times larger than the
+  volume the spec states, and the three-strikes rule only re-planned the AC instead of capping
+  it. We stopped that run, fixed the factory and started a fresh room and repository. Now every
+  blocking finding has to cite spec text and stay within the spec's stated limits, the Lead
+  gates findings before sending a FIX and overrules any that don't, and an AC is never
+  re-planned twice.
 - Toy practice run, stage 4: the Lead sent a FIX before the second verdict arrived, so the fix
   went out in two parts. The Lead now waits for both verdicts and sends one FIX.
